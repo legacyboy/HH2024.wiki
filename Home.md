@@ -1668,7 +1668,9 @@ Ok time to start.
 
 There is an easy and hard mode, we are going to start on easy and work our way up.
 
-#### Question 1: How many unique values are there for the event_source field in all logs?
+#### Question 1: 
+How many unique values are there for the event_source field in all logs?
+
 There is a few ways to do this, I think creating a dashboard and visualization is going to be something that will help out later on. Lets do that.
 
 Create a dashboard and a new visualization.
@@ -1689,7 +1691,8 @@ Now we know the answer it is `5`.
 
 ![image](https://github.com/user-attachments/assets/57b0527d-78ae-44e9-aec8-c590d7618af1)
 
-#### Question 2: Which event_source has the fewest number of events related to it?
+#### Question 2: 
+Which event_source has the fewest number of events related to it?
 
 We have this answer from the visualization we just made and it is sorted by count too.
 
@@ -1699,7 +1702,8 @@ We have this answer from the visualization we just made and it is sorted by coun
 
 ![image](https://github.com/user-attachments/assets/cd6dddfb-9b2e-44bf-95fb-1b9dd8744d7e)
 
-#### Question 3: Using the event_source from the previous question as a filter, what is the field name that contains the name of the system the log event originated from?
+#### Question 3: 
+Using the event_source from the previous question as a filter, what is the field name that contains the name of the system the log event originated from?
 
 We can use our dashboard to create filters, this will help. Click on AuthLog, then it will appear in the top bar, click on it again and select `Pin across all apps` now it fill follow us to another view. We want to go to `Discover` under the hamburger.
 
@@ -1711,7 +1715,9 @@ If we expand the first event we can see the fields, the field name is `hostname`
 
 ![image](https://github.com/user-attachments/assets/ab869750-1d90-4f6e-ace4-fea6be965d78)
 
-#### Question 4: Which event_source has the second highest number of events related to it?
+#### Question 4: 
+Which event_source has the second highest number of events related to it?
+
 Our dashboard can do this for us, see I told you we could use it again.
 
 ![image](https://github.com/user-attachments/assets/fcf78c4f-30a1-4dd7-bd79-2a7faa888bb5)
@@ -1720,7 +1726,8 @@ Our dashboard can do this for us, see I told you we could use it again.
 
 ![image](https://github.com/user-attachments/assets/bb5668f3-eb15-448a-ad69-ad22334e7315)
 
-#### Question 5: Using the event_source from the previous question as a filter, what is the name of the field that defines the destination port of the Netflow logs?
+#### Question 5: 
+Using the event_source from the previous question as a filter, what is the name of the field that defines the destination port of the Netflow logs?
 
 Filter by event_source NetflowPmacct
 
@@ -1731,7 +1738,8 @@ event.port_dst
 ```
 
 
-#### Question 6: Which event_source is related to email traffic?
+#### Question 6: 
+Which event_source is related to email traffic?
 
 Back to the first chart.
 
@@ -1740,7 +1748,8 @@ SnowGlowMailPxy
 ```
 ![image](https://github.com/user-attachments/assets/20ad83d4-210d-46e1-86e4-da890b4a2d32)
 
-#### Question 7: Looking at the event source from the last question, what is the name of the field that contains the actual email text?
+#### Question 7: 
+Looking at the event source from the last question, what is the name of the field that contains the actual email text?
 
 Filter from the first chart again by SnowGlowMailPxy
 
@@ -1748,20 +1757,24 @@ Filter from the first chart again by SnowGlowMailPxy
 
 ![image](https://github.com/user-attachments/assets/c54bc461-d439-4454-8747-03c49c15a4bc)
 
-#### Question 8: Using the 'GreenCoat' event_source, what is the only value in the hostname field?
+#### Question 8: 
+Using the 'GreenCoat' event_source, what is the only value in the hostname field?
+
 Back to the first chart, and filter.
 
 `SecureElfGwy`
 
 ![image](https://github.com/user-attachments/assets/0b9098cc-0891-40a9-afa9-8d6222a67518)
 
-#### Question 9: Using the 'GreenCoat' event_source, what is the name of the field that contains the site visited by a client in the network?
+#### Question 9: 
+Using the 'GreenCoat' event_source, what is the name of the field that contains the site visited by a client in the network?
 
 `event.url`
 
 ![image](https://github.com/user-attachments/assets/197d8f33-b563-4668-9685-77c6bb53a532)
 
-#### Question 10: Using the 'GreenCoat' event_source, which unique URL and port (URL:port) did clients in the TinselStream network visit most?
+#### Question 10: 
+Using the 'GreenCoat' event_source, which unique URL and port (URL:port) did clients in the TinselStream network visit most?
 
 We can make another chart for this, just like for `event_source`, this time it will be for `event.url`.
 
@@ -1769,7 +1782,9 @@ We can make another chart for this, just like for `event_source`, this time it w
 
 The answer is `pagead2.googlesyndication.com:443`.
 
-#### Question 11: Using the 'WindowsEvent' event_source, how many unique Channels is the SIEM receiving Windows event logs from?
+#### Question 11: 
+Using the 'WindowsEvent' event_source, how many unique Channels is the SIEM receiving Windows event logs from?
+
 New chart, filter by Windows event and event.channel.
 
 ![image](https://github.com/user-attachments/assets/03d29ef5-3ea8-4ea6-b8b7-b4f29326fbe4)
@@ -1784,22 +1799,28 @@ system						189
 Windows PowerShell				50
 ```
 
-#### Question 12: What is the name of the event.Channel (or Channel) with the second highest number of events?
+#### Question 12: 
+What is the name of the event.Channel (or Channel) with the second highest number of events?
 
 See what did I say.
 
 `Microsoft-Windows-Sysmon/Operational`
 
-#### Question 13: Our environment is using Sysmon to track many different events on Windows systems. What is the Sysmon Event ID related to loading of a driver?
+#### Question 13: 
+Our environment is using Sysmon to track many different events on Windows systems. What is the Sysmon Event ID related to loading of a driver?
 
 Google is a great place to find this information, chatGTP can help too. The eventID for loading a driver is `6`.
 
-#### Question 14: What is the Windows event ID that is recorded when a new service is installed on a system?
+#### Question 14: 
+What is the Windows event ID that is recorded when a new service is installed on a system?
+
 Google again.
 
 `4697`
 
-#### Question 15: Using the WindowsEvent event_source as your initial filter, how many user accounts were created?
+#### Question 15:
+Using the WindowsEvent event_source as your initial filter, how many user accounts were created?
+
 This one was tricksy.
 
 ![gollum-its-tricksy-meme-bfontluhd22xzooj](https://github.com/user-attachments/assets/a8a79757-a659-45b2-81b9-8af164dc24f7)
@@ -1814,13 +1835,15 @@ Next is hard mode.
 
 ![image](https://github.com/user-attachments/assets/464c3c37-63ac-450f-a11d-1324542a2ecb)
 
-#### Question 1: What is the event.EventID number for Sysmon event logs relating to process creation?
+#### Question 1: 
+What is the event.EventID number for Sysmon event logs relating to process creation?
 
 Google again.
 
 `1`
 
-#### Question 2: How many unique values are there for the 'event_source' field in all of the logs?
+#### Question 2: 
+How many unique values are there for the 'event_source' field in all of the logs?
 
 Back to our excellent dashboard we made.
 
@@ -1828,7 +1851,8 @@ Back to our excellent dashboard we made.
 
 There is `5`.
 
-#### Question 3: What is the event_source name that contains the email logs?
+#### Question 3: 
+What is the event_source name that contains the email logs?
 
 We know this from easy mode I think, anyway mail is in the name.
 
@@ -1860,13 +1884,15 @@ The email was sent to elf_user02, so filter that as event.user_identifier
 
 event.hostname is `SleighRider`
 
-#### Question 6: What was the IP address of the system you found in the previous question?
+#### Question 6: 
+What was the IP address of the system you found in the previous question?
 
 The IP is `172.24.25.12`, you can get it from `event.ip`.
 
 ![image](https://github.com/user-attachments/assets/d4dcd892-f815-4e71-9dc0-17ea55c02900)
 
-#### Question 7: A process was launched when the user executed the program AFTER they downloaded it. What was that Process ID number (digits only please)?
+#### Question 7: 
+A process was launched when the user executed the program AFTER they downloaded it. What was that Process ID number (digits only please)?
 
 We have all of this information, the hostname is SleighRider and from the first question process creation is eventID 1. To make this a little better lets use one more bit of information. We know the email was sent Sept 15, 2024 14:36:09 so we can start our time stamp there.
 
@@ -1874,7 +1900,8 @@ We have all of this information, the hostname is SleighRider and from the first 
 
 It is `10014`.
 
-#### Question 8: Did the attacker's payload make an outbound network connection? Our ElfSOC analysts need your help identifying the destination TCP port of this connection.
+#### Question 8: 
+Did the attacker's payload make an outbound network connection? Our ElfSOC analysts need your help identifying the destination TCP port of this connection.
 
 Filter 
 ```
@@ -1886,7 +1913,8 @@ event.DestinationPort, we have some common we can filter out, ldap 389 and imap 
 
 It is `8443`.
 
-#### Question 9: The attacker escalated their privileges to the SYSTEM account by creating an inter-process communication (IPC) channel. Submit the alpha-numeric name for the IPC channel used by the attacker.
+#### Question 9: 
+The attacker escalated their privileges to the SYSTEM account by creating an inter-process communication (IPC) channel. Submit the alpha-numeric name for the IPC channel used by the attacker.
 
 We have the filters we need for this already, just review the event.CommandLine.
 
@@ -1899,7 +1927,8 @@ It is `ddpvccdbr`.
 
 ![image](https://github.com/user-attachments/assets/ddf02c88-6f3e-437c-94f4-d62066bdd19d)
 
-#### Question 10: The attacker's process attempted to access a file. Submit the full and complete file path accessed by the attacker's process.
+#### Question 10: 
+The attacker's process attempted to access a file. Submit the full and complete file path accessed by the attacker's process.
 
 Add a new filter, `event.Category Object Access`, I figured that from the attempt to access a file.
 
@@ -1907,13 +1936,15 @@ Add a new filter, `event.Category Object Access`, I figured that from the attemp
 
 ![image](https://github.com/user-attachments/assets/1a2c959e-41b6-4498-b042-1cb8c16c4cf2)
 
-#### Question 11: The attacker attempted to use a secure protocol to connect to a remote system. What is the hostname of the target server?
+#### Question 11: 
+The attacker attempted to use a secure protocol to connect to a remote system. What is the hostname of the target server?
 
 I did not do a query for this one, I had noticed the hostname `kringleSSleigH` looking at the logs before and just figured it was that. It was.
 
 `kringleSSleigH`
 
-#### Question 12: The attacker created an account to establish their persistence on the Linux host. What is the name of the new account created by the attacker?
+#### Question 12: 
+The attacker created an account to establish their persistence on the Linux host. What is the name of the new account created by the attacker?
 
 We need to change our filters now, I got the name `kringleSSleigH` from the `event_source: AuthLog`.
 
@@ -1927,7 +1958,8 @@ Keep stepping through the commands, there is not many and you will find it.
 
 The user account created is `ssdh` I am assuming to make it look like sshd.
 
-#### Question 13: The attacker wanted to maintain persistence on the Linux host they gained access to and executed multiple binaries to achieve their goal. What was the full CLI syntax of the binary the attacker executed after they created the new user account?
+#### Question 13: 
+The attacker wanted to maintain persistence on the Linux host they gained access to and executed multiple binaries to achieve their goal. What was the full CLI syntax of the binary the attacker executed after they created the new user account?
 
 Keep stepping through the commands you will see them adding the user to `sudo`.
 
@@ -1935,7 +1967,8 @@ Keep stepping through the commands you will see them adding the user to `sudo`.
 
 `/usr/sbin/usermod -a -G sudo ssdh`
 
-#### Question 14: The attacker enumerated Active Directory using a well known tool to map our Active Directory domain over LDAP. Submit the full ISO8601 compliant timestamp when the first request of the data collection attack sequence was initially recorded against the domain controller.
+#### Question 14: 
+The attacker enumerated Active Directory using a well known tool to map our Active Directory domain over LDAP. Submit the full ISO8601 compliant timestamp when the first request of the data collection attack sequence was initially recorded against the domain controller.
 
 I spent a lot of time looking for bloodhound being executed and never really found anything, I ended up using eventID 2889 for LDAP Bind and the timestamp of when the email was received again. This did take me longer then I want to talk about.
 
@@ -1947,7 +1980,8 @@ Sort by oldest to newest, it is the first event.
 
 The ISO complaint stamp you want is `2024-09-16T11:10:12-04:00` which is `event.Date`.
 
-#### Question 15: The attacker attempted to perform an ADCS ESC1 attack, but certificate services denied their certificate request. Submit the name of the software responsible for preventing this initial attack.
+#### Question 15: 
+The attacker attempted to perform an ADCS ESC1 attack, but certificate services denied their certificate request. Submit the name of the software responsible for preventing this initial attack.
 
 With ADCS ESC1 we are going to want to look for a certificate being issued, eventID 4886. Google told me that. Good thing that is only one return.
 
@@ -1965,13 +1999,15 @@ We have two events now, look at the second one.
 
 It is `KringleGuard`.
 
-#### Question 16: We think the attacker successfully performed an ADCS ESC1 attack. Can you find the name of the user they successfully requested a certificate on behalf of?
+#### Question 16: 
+We think the attacker successfully performed an ADCS ESC1 attack. Can you find the name of the user they successfully requested a certificate on behalf of?
 
 We have the username already, it is in the first event we looked at. `nutcrakr`
 
 ![image](https://github.com/user-attachments/assets/4877e898-96aa-4fab-a051-0051a448dbca)
 
-#### Question 17: One of our file shares was accessed by the attacker using the elevated user account (from the ADCS attack). Submit the folder name of the share they accessed.
+#### Question 17: 
+One of our file shares was accessed by the attacker using the elevated user account (from the ADCS attack). Submit the folder name of the share they accessed.
 
 At this point I stopped using the GUI and went to grep.
 
@@ -1983,7 +2019,8 @@ We have the username and we know that they went after a share, so maybe `nutcrak
 
 I saw is wiz by. `WishLists`
 
-#### Question 18: The naughty attacker continued to use their privileged account to execute a PowerShell script to gain domain administrative privileges. What is the password for the account the attacker used in their attack payload?
+#### Question 18: 
+The naughty attacker continued to use their privileged account to execute a PowerShell script to gain domain administrative privileges. What is the password for the account the attacker used in their attack payload?
 
 We want to look for `nutcrakr`, I am guessing it was powershell, and start with username.
 
@@ -1993,7 +2030,8 @@ We want to look for `nutcrakr`, I am guessing it was powershell, and start with 
 
 There is powershell script with a password in it. `fR0s3nF1@k3_s`
 
-#### Question 19: The attacker then used remote desktop to remotely access one of our domain computers. What is the full ISO8601 compliant UTC EventTime when they established this connection?
+#### Question 19: 
+The attacker then used remote desktop to remotely access one of our domain computers. What is the full ISO8601 compliant UTC EventTime when they established this connection?
 
 Back to the gui, RDP is logintype 10 and event id 4624. We will only have a single event.
 
@@ -2001,7 +2039,8 @@ Back to the gui, RDP is logintype 10 and event id 4624. We will only have a sing
 
 We want event.EventTime `2024-09-16T15:35:57.000Z`.
 
-#### Question 20: The attacker is trying to create their own naughty and nice list! What is the full file path they created using their remote desktop connection?
+#### Question 20: 
+The attacker is trying to create their own naughty and nice list! What is the full file path they created using their remote desktop connection?
 
 We have whishlist from before, grep for that.
 
@@ -2011,7 +2050,8 @@ The last event has what we are looking for.
 
 `C:\\WishLists\\santadms_only\\its_my_fakelst.txt` Just need to clean up the paths. `C:\WishLists\santadms_only\its_my_fakelst.txt`
 
-#### Question 21: The Wombley faction has user accounts in our environment. How many unique Wombley faction users sent an email message within the domain?
+#### Question 21: 
+The Wombley faction has user accounts in our environment. How many unique Wombley faction users sent an email message within the domain?
 
 We should look at the mail logs for this information. Bust out some shell skills.
 
@@ -2026,7 +2066,8 @@ This is looking for the events from the Mail Proxy, then printing out only the S
 "wcube311@northpole.local",
 ```
 
-#### Question 22: The Alabaster faction also has some user accounts in our environment. How many emails were sent by the Alabaster users to the Wombley faction users?
+#### Question 22: 
+The Alabaster faction also has some user accounts in our environment. How many emails were sent by the Alabaster users to the Wombley faction users?
 
 Use the same command but add an head to it since its alphabetical.
 
@@ -2043,7 +2084,8 @@ We have 4 to look for emails sent by, we really just wanted to make sure we had 
 
 That will return one email that does not belong base on the filter in To:, so not 23 its `22`.
 
-#### Question 23: Of all the reindeer, there are only nine. What's the full domain for the one whose nose does glow and shine? To help you narrow your search, search the events in the 'SnowGlowMailPxy' event source.
+#### Question 23: 
+Of all the reindeer, there are only nine. What's the full domain for the one whose nose does glow and shine? To help you narrow your search, search the events in the 'SnowGlowMailPxy' event source.
 
 There is only one that I can think of that glows. Rudolph.
 
@@ -2053,7 +2095,8 @@ This domain sure glows. `rud01ph.glow`
 
 ![image](https://github.com/user-attachments/assets/72378806-8423-423f-87c7-1d9438486aa2)
 
-#### Question 24: With a fiery tail seen once in great years, what's the domain for the reindeer who flies without fears? To help you narrow your search, search the events in the 'SnowGlowMailPxy' event source.
+#### Question 24: 
+With a fiery tail seen once in great years, what's the domain for the reindeer who flies without fears? To help you narrow your search, search the events in the 'SnowGlowMailPxy' event source.
 
 That is a pretty blunt hint, comets comes like that but not much for the word comet in the search we can try something else.
 
